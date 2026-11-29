@@ -6,6 +6,7 @@
 import json      # 用来读写 .json 文件
 import os        # 用来判断文件在不在
 import sys       # 用来接收你在命令行打的字
+import random
 
 FILE = "words.json"
 
@@ -46,6 +47,19 @@ elif command == "remove":
         del data[word]
         save(data)
         print(f"已删除:{word}")
+
+elif command == "quiz":
+    data = load()
+    words = random.sample(list(data),min(5,len(data)))
+    correct = 0
+    for w in words:
+        ans = input(f"{data[w]} 的英文是:")
+        if ans.strip()==w:
+            print("✓ 对")
+            correct+=1
+        else:
+            print(f"✗ 答案是 {w}")
+    print(f"正确率 {correct}/{len(words)}")
 
 elif command == "list":
     data = load()
